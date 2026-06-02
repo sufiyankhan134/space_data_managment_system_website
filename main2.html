@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Space Data Management System</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+/* Background Video */
+#bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+
+/* Header */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 110px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+
+.header h1 {
+    margin: 0;
+}
+
+/* Profile */
+.profile {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: right;
+    font-size: 14px;
+}
+
+.profile img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid white;
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    top: 110px;
+    left: 0;
+    width: 260px;
+    height: calc(100vh - 110px);
+    background: rgba(0,0,0,0.5);
+    padding: 15px;
+    color: white;
+    overflow-y: auto;
+}
+
+/* Buttons */
+.menu-btn {
+    width: 100%;
+    background: linear-gradient(145deg, #fff9c4, #fde68a);
+    border: none;
+    padding: 10px;
+    margin-top: 8px;
+    cursor: pointer;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.menu-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 15px #facc15;
+}
+
+/* Submenu with smooth animation */
+.submenu {
+    max-height: 0;
+    overflow: hidden;
+    padding-left: 25px;
+    transition: max-height 0.5s ease-in-out;
+}
+
+/* Numbering */
+.submenu button::before {
+    counter-increment: item;
+    content: counter(item) ". ";
+    margin-right: 5px;
+}
+
+/* Reset counter for each submenu */
+.submenu {
+    counter-reset: item;
+}
+
+.submenu button {
+    width: 100%;
+    margin-top: 5px;
+    padding: 8px;
+    border: none;
+    border-radius: 5px;
+    background: #fde68a;
+    cursor: pointer;
+}
+
+.submenu button:hover {
+    box-shadow: 0 0 10px #fde68a;
+}
+
+/* Content */
+.content {
+    margin-left: 290px;
+    margin-top: 130px;
+    padding: 20px;
+}
+
+/* Card */
+.card {
+    background: rgba(255,255,255,0.15);
+    padding: 20px;
+    border-radius: 10px;
+    color: white;
+    margin-bottom: 20px;
+}
+
+/* Back Button */
+.home-btn {
+    margin-top: 10px;
+    padding: 10px;
+    border: 1px solid rgba(255,255,255,0.5);
+    background: transparent;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.home-btn:hover {
+    box-shadow: 0 0 20px white;
+    transform: scale(1.08);
+    background: rgba(255,255,255,0.1);
+}
+
+/* Images */
+.card img {
+    display: block;
+    margin: auto;
+    width: 100%;
+    max-width: 700px;
+    margin-top: 10px;
+    border-radius: 10px;
+}
+
+/* ER Diagram Bigger */
+.er-img {
+    display: block;
+    margin: auto;
+    width: 100%;
+    max-width: 900px;
+}
+/* Modal Background */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+}
+
+/* Modal Box */
+.modal-content {
+    background: rgba(255,255,255,0.1);
+     padding: 60px 40px 40px; 
+    border-radius: 15px;
+    text-align: center;
+    color: white;
+    width: 400px;
+
+    transform: scale(0.5);
+    opacity: 0;
+    transition: 0.3s ease;
+}
+
+/* Active Animation */
+.modal.show .modal-content {
+    transform: scale(1);
+    opacity: 1;
+}
+
+/* Image */
+.modal-img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 3px solid white;
+    margin-bottom: 10px;
+}
+/* Animate image zoom */
+.modal-img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 3px solid white;
+    margin-bottom: 10px;
+
+    transform: scale(0.6);
+    transition: transform 0.4s ease;
+}
+
+/* When modal opens → image grows */
+
+.modal.show .modal-img {
+    transform: scale(1.5);
+}
+</style>
+</head>
+
+<body>
+
+<video autoplay muted loop id="bg-video">
+    <source src="Spacevideoindex.mp4">
+</video>
+
+<div class="header">
+    <h1>Space Data Management System</h1>
+
+   <div class="profile" onclick="openProfile()">
+        <div>
+            <p><b>Name:</b> Sufiyan khan</p>
+            <p><b>Roll No:</b> 24EU04118</p>
+        </div>
+        <img src="profile.jpeg">
+    </div>
+</div>
+<!-- Profile Popup Modal -->
+<div id="profileModal" class="modal">
+    <div class="modal-content">
+        <img src="profile.jpeg" class="modal-img">
+        <h2>Sufiyan Khan</h2>
+        <p><b>Roll No:</b> 24EU04118</p>
+    </div>
+</div>
+
+<div class="sidebar">
+<h2>Topics</h2>
+<button class="menu-btn">Home Assignments</button>
+<div class="submenu">
+    <button onclick="showContent('ha1')">Home Assignment 1</button>
+    <button onclick="showContent('ha2')">Home Assignment 2</button>
+    <button onclick="showContent('ha3')">Home Assignment 3</button>
+    <button onclick="showContent('ha4')">Home Assignment 4</button>
+</div>
+<button class="menu-btn" onclick="showContent('info')">Information Model</button>
+<button class="menu-btn" onclick="showContent('datamodel')">ER Model</button>
+<button class="menu-btn" onclick="showContent('relational')">Relational Model</button>
+
+
+
+<button class="menu-btn">DDL Commands</button>
+<div class="submenu">
+    <button onclick="showContent('create')">Create</button>
+    <button onclick="showContent('alter')">Alter</button>
+    <button onclick="showContent('drop')">Drop</button>
+</div>
+
+<button class="menu-btn">DML Commands</button>
+<div class="submenu">
+    <button onclick="showContent('insert')">Insert</button>
+    <button onclick="showContent('update')">Update</button>
+    <button onclick="showContent('delete')">Delete</button>
+</div>
+
+<button class="menu-btn">Aggregate Operators</button>
+<div class="submenu">
+    <button onclick="showContent('sum')">Sum</button>
+    <button onclick="showContent('avg')">Average</button>
+    <button onclick="showContent('max')">Max</button>
+    <button onclick="showContent('min')">Min</button>
+    <button onclick="showContent('count')">Count</button>
+</div>
+
+<button class="menu-btn">Nested Query</button>
+<div class="submenu">
+    <button onclick="showContent('in')">In</button>
+    <button onclick="showContent('notin')">Not In</button>
+    <button onclick="showContent('exists')">Exists</button>
+    <button onclick="showContent('all')">All</button>
+    <button onclick="showContent('any')">Any</button>
+</div>
+
+<button class="menu-btn">SQL Operators</button>
+<div class="submenu">
+    <button onclick="showContent('like')">Like</button>
+    <button onclick="showContent('groupby')">Group By</button>
+    <button onclick="showContent('orderby')">Order By</button>
+    <button onclick="showContent('having')">Having</button>
+</div>
+
+<button class="menu-btn">Constraints</button>
+<div class="submenu">
+    <button onclick="showContent('unique')">Unique</button>
+    <button onclick="showContent('primary')">Primary</button>
+    <button onclick="showContent('foreign')">Foreign Key</button>
+    <button onclick="showContent('not-null')">Not Null</button>
+    <button onclick="showContent('null')">Null</button>
+    <button onclick="showContent('index')">Index</button>
+</div>
+
+</div>
+
+<div class="content" id="content">
+<div class="card">
+<h2>Welcome</h2>
+<p>The Space Data Management System is designed to efficiently organize and manage information related to space missions, celestial bodies, agencies, and launch sites. It provides a structured way to store, retrieve, and analyze complex data.</p>
+</div>
+
+<div class="card">
+<h3>Basic Work Done</h3>
+<ul>
+<li>Designed ER Model for space entities</li>
+<li>Converted ER model into relational schema</li>
+<li>Implemented SQL operations</li>
+<li>Organized data efficiently</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Key Points</h3>
+<ul>
+<li>Ensures data consistency</li>
+<li>Reduces redundancy</li>
+<li>Improves data access speed</li>
+<li>Supports complex queries</li>
+</ul>
+
+<button class="home-btn" onclick="window.location.href='index.html'">
+Back to Home
+</button>
+
+</div>
+</div>
+
+<script>
+    const modal = document.getElementById("profileModal");
+
+/* Open modal */
+function openProfile() {
+    modal.style.display = "flex";
+
+    setTimeout(() => {
+        modal.classList.add("show");
+    }, 10);
+}
+
+/* Close when clicking outside */
+window.onclick = function(e) {
+    if (e.target === modal) {
+        modal.classList.remove("show");
+
+        setTimeout(() => {
+            modal.style.display = "none";
+        }, 300);
+    }
+};
+
+document.querySelectorAll(".menu-btn").forEach(btn => {
+    btn.addEventListener("click", function() {
+        let next = this.nextElementSibling;
+        if(next && next.classList.contains("submenu")) {
+            if (next.style.maxHeight) {
+                next.style.maxHeight = null;
+            } else {
+                next.style.maxHeight = next.scrollHeight + "px";
+            }
+        }
+    });
+});
+
+function goHome() {
+    location.reload();
+}
+
+function makePage(title, mainContent, description){
+    return `
+    <div class="card">
+        <h2>${title}</h2>
+        ${mainContent}
+    </div>
+
+    ${description ? `
+    <div class="card">
+        <h3>Description</h3>
+        <p>${description}</p>
+    </div>` : ""}
+
+    <button class="home-btn" onclick="goHome()">Back</button>
+    `;
+}
+function showContent(topic) {
+
+const data = {
+    ha1: makePage("Home Assignment 1",
+`<iframe src="ha-1.pdf" width="100%" height="500px"></iframe>`),
+
+ha2: makePage("Home Assignment 2",
+`<iframe src="ha-2.pdf" width="100%" height="500px"></iframe>`),
+ha3: makePage("Home Assignment 3",
+`<iframe src="ha-3.pdf" width="100%" height="500px"></iframe>`),
+
+ha4: makePage("Home Assignment 4",
+`<iframe src="ha-4.pdf" width="100%" height="500px"></iframe>`),
+
+// EXISTING
+info: makePage("Information Model",
+`<iframe src="abstract.pdf" width="100%" height="500px"></iframe>`),
+
+datamodel: makePage("ER Model",
+`<img src='erdiagram.jpeg' class='er-img'>`,
+"This is an Entity-Relationship (ER) diagram for a space data management system. It shows key entities like Space Agency, Mission, Spacecraft, Astronaut, Celestial Body, and Launch Site. Each entity has attributes such as IDs, names, and status. Relationships like Mission_Astronaut and Mission_Target connect missions with astronauts, spacecraft, and launch sites. Overall, it represents how different components of space missions are organized and related in a database."),
+
+relational: makePage("Relational Model",
+`<img src='relatioanlmodel.png'>`,
+"This is a Relational Model derived from the ER diagram, showing database tables and their structure. Each table like Space_Agency, Mission, Spacecraft, Astronaut, and Launch_Site contains columns with data types and primary keys (PK). Foreign keys (FK) are used to establish relationships between tables, such as linking Mission with Space_Agency and Launch_Site. The Mission_Astronauts and Mission_Target tables handle many-to-many relationships. Overall, it represents how the data is organized in a structured database format."),
+
+
+// ================= DDL =================
+create: makePage("CREATE Command",
+`<img src='ddl commands/create1.png'>
+ <img src='ddl commands/create2.png'>
+`,
+"The CREATE command is used to create new database objects like tables, databases, views, etc."),
+
+alter: makePage("ALTER Command",
+`<img src='ddl commands/alter1.png'>
+  <img src='ddl commands/alter2.png'>
+`,
+"Used to modify table structure."),
+
+drop: makePage("DROP Command",
+`<img src='ddl commands/drop.png'>
+`,
+"Used to delete tables."),
+
+
+// ================= DML =================
+insert: makePage("INSERT Command",
+`<img src='dml commands/insert1.png'>
+ <img src='dml commands/insert2.png'>
+`,
+"Used to add new records into a table. It allows you to enter new data into the database."),
+
+update: makePage("UPDATE Command",
+`<img src='dml commands/update1.png'>
+ <img src='dml commands/update2.png'>
+`,
+"Used to modify or change existing data in a table based on a condition."),
+
+delete: makePage("DELETE Command",
+`<img src='dml commands/delete1.png'>
+ <img src='dml commands/delete2.png'>
+`,
+"Used to remove specific records from a table based on a condition."),
+
+
+// ================= AGGREGATE =================
+sum: makePage("SUM Function",
+`<img src='aggreagate function/sum.png'>`,
+"Used to calculate the total sum of values in a numeric column."),
+
+avg: makePage("AVERAGE Function",
+`<img src='aggreagate function/avg.png'>`,
+"Used to find the average (mean) value of a numeric column."),
+
+max: makePage("MAX Function",
+`<img src='aggreagate function/max.png'>`,
+"Used to find the maximum (highest) value in a column."),
+
+min: makePage("MIN Function",
+`<img src='aggreagate function/min.png'>`,
+"Used to find the minimum (lowest) value in a column."),
+
+count: makePage("COUNT Function",
+`<img src='aggreagate function/count.png'>`,
+"Used to count the number of rows or records in a table or column."),
+
+
+// ================= NESTED =================
+in: makePage("IN Operator",
+`<img src='nested quaries/IN.png'>`,
+"Used to check if a value matches any value returned by the subquery."),
+
+notin: makePage("NOT IN Operator",
+`<img src='nested quaries/NOT IN.png'>`,
+"Used to check if a value does not match any value in the subquery result."),
+
+exists: makePage("EXISTS Operator",
+`<img src='nested quaries/EXIST.png'>`,
+"Used to check if the subquery returns any records (true/false condition)."),
+
+all: makePage("ALL Operator",
+`<img src='nested quaries/ALL.png'>`,
+"Used to compare a value with all values returned by the subquery (condition must be true for every value)."),
+
+any: makePage("ANY Operator",
+`<img src='nested quaries/ANY.png'>`,
+"Used to compare a value with any one value returned by the subquery (condition should be true for at least one value)."),
+
+
+// ================= SQL OPERATORS =================
+like: makePage("LIKE Operator",
+`<img src='SQLoperators/like1.png'>`,
+"Used to search for a pattern in a column using wildcards (% for multiple characters, _ for single character)."),
+
+groupby: makePage("GROUP BY",
+`<img src='SQLoperators/group by1.png'>`,
+"Used to group rows that have the same values in specified columns. It is often used with aggregation functions like SUM, COUNT, AVG, etc."),
+
+orderby: makePage("ORDER BY",
+`<img src='SQLoperators/orderby1.png'>`,
+"Used to sort the result of a query in ascending (ASC) or descending (DESC) order based on one or more columns."),
+
+having: makePage("HAVING Clause",
+`<img src='SQLoperators/having1.png'>`,
+"Used to filter groups after applying the GROUP BY clause. It works with aggregation functions, unlike WHERE which filters rows before grouping."),
+
+
+// ================= CONSTRAINTS =================
+unique: makePage("UNIQUE Constraint",
+`<img src='integrity constraints/unique.png'>`,
+"Ensures that all values in a column are different (no duplicates allowed)."),
+
+primary: makePage("PRIMARY KEY",
+`<img src='integrity constraints/primary key.png'>`,
+"Uniquely identifies each record in a table. It is a combination of NOT NULL and UNIQUE."),
+
+foreign: makePage("FOREIGN KEY",
+`<img src='integrity constraints/foreignkey1.png'>
+ <img src='integrity constraints/foreignkey2.png'>
+`,
+"Used to link two tables. It ensures that the value in one table matches a value in another table."),
+
+"not-null": makePage("NOT NULL Constraint",
+`<img src='integrity constraints/not null.png'>`,
+"Ensures that a column cannot have NULL (empty) values."),
+
+null: makePage("NULL",
+`<img src='integrity constraints/null.png'>`,
+"Represents a missing or unknown value in a column. It is not equal to zero or an empty string. NULL values are checked using IS NULL or IS NOT NULL, not with = operator."),
+
+index: makePage("INDEX",
+`<img src='integrity constraints/index.png'>`,
+"Used to improve the speed of data retrieval from a table. It creates a separate structure that allows faster searching of rows based on column values. However, it may slightly slow down insert and update operations")
+
+};
+
+// load content
+document.getElementById("content").innerHTML = data[topic] || `
+<div class="card">
+<h2>Content Not Found</h2>
+<p>No data available for this topic.</p>
+</div>`;
+
+}
+</script>
+
+</body>
+</html>

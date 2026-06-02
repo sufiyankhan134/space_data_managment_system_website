@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Information Model - Space Data Management System</title>
+
+
+<style>
+
+
+/* ================= GENERAL ================= */
+
+html, body{
+    height:100%;
+    margin:0;
+    scroll-behavior:smooth;
+}
+
+body{
+    background: radial-gradient(circle at top, #020617, #000814 90%);
+    font-family:"Segoe UI", Arial, sans-serif;
+    color:#ffffff;
+    cursor: none;
+    overflow-x:hidden;
+    padding-top:95px;   /* Prevent content from hiding behind fixed header */
+}
+
+/* ================= STAR BACKGROUND ================= */
+
+.star-bg{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    background:
+      radial-gradient(2px 2px at 20% 30%, white, transparent),
+      radial-gradient(2px 2px at 40% 70%, white, transparent),
+      radial-gradient(1px 1px at 90% 40%, white, transparent),
+      radial-gradient(1px 1px at 60% 20%, white, transparent),
+      radial-gradient(2px 2px at 75% 80%, white, transparent),
+      radial-gradient(1px 1px at 10% 60%, white, transparent),
+      radial-gradient(2px 2px at 50% 50%, white, transparent),
+      radial-gradient(1px 1px at 30% 90%, white, transparent);
+    background-size:200px 200px;
+    animation:twinkle 4s infinite alternate;
+    z-index:0;
+}
+
+@keyframes twinkle{
+    from{opacity:0.5;}
+    to{opacity:1;}
+}
+
+/* ================= SHOOTING STARS ================= */
+
+.stars{
+    position: fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    pointer-events:none;
+    z-index:1;
+}
+
+.star{
+    position:absolute;
+    width:2px;
+    height:80px;
+    background:linear-gradient(-45deg,white,transparent);
+    opacity:0.8;
+    animation:shoot linear infinite;
+}
+
+.star:nth-child(1){left:15%; animation-duration:3s;}
+.star:nth-child(2){left:35%; animation-duration:4s;}
+.star:nth-child(3){left:55%; animation-duration:2.5s;}
+.star:nth-child(4){left:75%; animation-duration:3.5s;}
+
+@keyframes shoot{
+    from{transform:translateY(-120px) translateX(0) rotate(45deg);opacity:1;}
+    to{transform:translateY(120vh) translateX(-300px) rotate(45deg);opacity:0;}
+}
+
+/* ================= FIXED HEADER ================= */
+
+header{
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:95px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(90deg,#020617,#071a52);
+    box-shadow:0 6px 25px rgba(0,0,0,0.9);
+    z-index:1000;
+}
+
+@keyframes glowPulse{
+    0%{ text-shadow:0 0 10px #4fc3f7; }
+    50%{ text-shadow:0 0 25px #4fc3f7; }
+    100%{ text-shadow:0 0 10px #4fc3f7; }
+}
+
+header h1{
+    color:#4fc3f7;
+    letter-spacing:3px;
+    font-size:26px;
+    animation: glowPulse 3s infinite;
+}
+
+/* ================= CONTENT ================= */
+
+.content{
+    padding:50px 10%;
+    position:relative;
+    z-index:2;
+}
+
+/* ================= GLASS CARD ================= */
+
+.card{
+    background: rgba(12,18,35,0.75);
+    backdrop-filter: blur(12px);
+    border:1px solid rgba(105,240,174,0.3);
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 0 30px rgba(0,255,255,0.2);
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 0 35px rgba(0,255,255,0.4);
+}
+
+h2{
+    color:#69f0ae;
+    border-bottom:2px solid #69f0ae;
+    padding-bottom:6px;
+}
+
+p{
+    font-size:18px;
+    line-height:1.9;
+    color:#dddddd;
+}
+
+/* ================= BACK BUTTON ================= */
+
+.back-btn{
+    display:inline-block;
+    margin-top:30px;
+    padding:12px 28px;
+    background:linear-gradient(45deg,#4fc3f7,#69f0ae);
+    color:#000;
+    font-weight:bold;
+    border-radius:30px;
+    text-decoration:none;
+    transition:0.4s;
+    box-shadow:0 0 20px rgba(79,195,247,0.5);
+}
+
+.back-btn:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 30px rgba(105,240,174,0.9);
+}
+
+/* ================= EARTH CURSOR ================= */
+
+.earth-cursor{
+    position: fixed;
+    width:45px;
+    height:45px;
+    background:url("https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg");
+    background-size:cover;
+    border-radius:50%;
+    pointer-events:none;
+    z-index:99999;
+    animation: earthSpin 3s linear infinite;
+}
+
+@keyframes earthSpin{
+    from{transform: rotate(0deg);}
+    to{transform: rotate(360deg);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="star-bg"></div>
+
+<div class="stars">
+<div class="star"></div>
+<div class="star"></div>
+<div class="star"></div>
+<div class="star"></div>
+</div>
+
+<header>
+<h1>📡 Information Model - Space Data Management System</h1>
+</header>
+
+<div class="content">
+
+<div class="card">
+<h2>Information Model</h2>
+
+<p>
+An Information Model describes how data is structured, organized, and maintained inside a Database Management System (DBMS). It defines entities, attributes, and relationships between different data objects.
+</p>
+
+<p>
+In the Space Data Management System, the information model represents entities such as Satellites, Missions, Planets, and Sensors. Each entity contains specific attributes like satellite name, launch date, mission type, planet characteristics, and sensor readings.
+</p>
+
+<p>
+This model ensures that large volumes of space-related data are logically organized and interconnected. It helps users understand how different components of the database relate to each other.
+</p>
+
+<p>
+By using an information model, we can efficiently store, retrieve, update, and manage complex space research data in a structured and meaningful way.
+</p>
+
+<a href="javascript:history.back()" class="back-btn">⬅ Return Back</a>
+
+</div>
+
+</div>
+
+<div class="earth-cursor" id="earth"></div>
+
+<script>
+const earth = document.getElementById("earth");
+document.addEventListener("mousemove", function(e){
+earth.style.left = (e.clientX + 15) + "px";
+earth.style.top  = (e.clientY + 15) + "px";
+});
+</script>
+
+</body>
+</html>
